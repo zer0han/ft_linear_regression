@@ -6,13 +6,22 @@ try:
 	while True:
 		try:
 			mileage = float(input("Enter your mileage: "))
-			if (mileage > 0):
+			if (mileage >= 0):
 				break
 			print("Only positive numbers")
 		except ValueError:
 			print("Invalid arguement, only numbers accepted")
 
 	
-
 except:
 	print("Invalid car price")
+
+
+theta0 = 0.0
+theta1 = 0.0
+
+def price_prediction():
+	return theta0 + (theta1 * mileage)
+
+estimatedPrice = price_prediction()
+print(estimatedPrice)
