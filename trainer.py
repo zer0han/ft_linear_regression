@@ -18,7 +18,7 @@ def normalize(values):
 	values = []
 	min_val = min(mileages)
 	max_val = max(mileages)
-	for
+	for 
 
 
 
