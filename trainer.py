@@ -1,7 +1,14 @@
 import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
-import csv
+import csv as csv
 import sys
 
-df = pd.read_csv("data.csv")
+data = []
+
+with open("data.csv", "r") as file:
+    reader = csv.reader(file, delimiter=",")
+    header = next(reader)
+    for row in reader:
+        data.append(list(map(int, row)))
+print(data)
+    
