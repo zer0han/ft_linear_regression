@@ -29,24 +29,30 @@ def normalize(values):
 norm_km, min_km, max_km = normalize(km)
 #print (norm_km, min_km, max_km)
 
+#learning rate is for changing the price by x% to get as close as possible to the real price in the csv file
+#iterations dictate the number of times the loop will run to avoid going into an infinite loop since a straight line will never match the 24 cars
+#there will always be some difference the goal is to get as close as possible to 0
+#temp_thetas and thetas are subrtacted to move towards the real price
 def train(norm_km, prices):
 	learning_rate = 0.1
 	iterations = 1000
 	theta0 = 0.0
 	theta1 = 0.0
-	km_len = len(norm_km)
+	m = len(norm_km)
 	for _ in range(iterations):
 		sum0 = 0.0
 		sum1 = 0.0
-		for i in range(km_len):
+		for i in range(m):
 			prediction = theta0 + (theta1 * norm_km[i])
 			error = prediction - prices[i]
 			sum0 += error
 			sum1 += error * norm_km[i]
-		temp_theta0 = learning_rate * (sum0 / km_len)
-		temp_theta1 = learning_rate * (sum1 / km_len)
+		temp_theta0 = learning_rate * (sum0 / m)
+		temp_theta1 = learning_rate * (sum1 / m)
 		theta0 = theta0 - temp_theta0
 		theta1 = theta1 - temp_theta1
 	return (theta0, theta1)
 trained_data = train(norm_km, prices)
 print(trained_data)
+
+def 
