@@ -57,11 +57,13 @@ def train(norm_km, prices):
 theta0, theta1 = train(norm_km, prices)
 # print(theta0, theta1)
 
+#writing the real values of theta0 and 1 for price predictor to read and give the result
 with open("thetas.csv", "w") as file1:
 	file1.write(str(theta0))
 	file1.write(",")
 	file1.write(str(theta1))
 
+#making the graph
 x_endpoints = [min_km, max_km]
 y_endpoints = [(theta0 + (theta1 * min_km)), (theta0 + (theta1 * max_km))]
 plt.scatter(km, prices, label="Car data")
