@@ -26,8 +26,27 @@ def normalize(values):
 		norm_values.append((val - min_val)/(max_val - min_val))
 	return (norm_values, min_val, max_val)
 
-norm_mileages, min_km, max_km = normalize(km)
-#print (norm_mileages, min_km, max_km)
+norm_km, min_km, max_km = normalize(km)
+#print (norm_km, min_km, max_km)
 
-
-			
+def train(norm_km, prices):
+	learning_rate = 0.1
+	iterations = 1000
+	theta0 = 0.0
+	theta1 = 0.0
+	km_len = len(norm_km)
+	for _ in range(iterations):
+		sum0 = 0.0
+		sum1 = 0.0
+		for i in range(km_len):
+			prediction = theta0 + (theta1 * norm_km[i])
+			error = prediction - prices[i]
+			sum0 += error
+			sum1 += error * norm_km[i]
+		temp_theta0 = learning_rate * (sum0 / km_len)
+		temp_theta1 = learning_rate * (sum1 / km_len)
+		theta0 = theta0 - temp_theta0
+		theta1 = theta1 - temp_theta1
+	return (theta0, theta1)
+trained_data = train(norm_km, prices)
+print(trained_data)
