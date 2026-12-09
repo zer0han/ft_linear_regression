@@ -61,3 +61,13 @@ with open("thetas.csv", "w") as file1:
 	file1.write(str(theta0))
 	file1.write(",")
 	file1.write(str(theta1))
+
+x_endpoints = [min_km, max_km]
+y_endpoints = [(theta0 + (theta1 * min_km)), (theta0 + (theta1 * max_km))]
+plt.scatter(km, prices, label="Car data")
+plt.plot(x_endpoints, y_endpoints, color="red", label="Regression line")
+plt.xlabel("km")
+plt.ylabel("prices")
+plt.title("Car Prices based on KM driven")
+plt.legend()
+plt.show()
