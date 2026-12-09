@@ -1,4 +1,5 @@
 import numpy as np
+import csv
 #equation to use:  estimatePrice(mileage) = theta0 + (theata1 * mileage)
 #set theta0 and theta1 to 0
 
@@ -21,6 +22,16 @@ except:
 theta0 = 0.0
 theta1 = 0.0
 
+try:
+	with open("thetas.csv", "r") as thetas:
+		read = csv.reader(thetas, delimiter=",")
+		for row in read:
+			theta0 = float(row[0])
+			theta1 = float(row[1])
+except (FileNotFoundError, ValueError, IndexError):
+	theta0 = 0.0
+	theta1 = 0.0
+	
 def price_prediction():
 	return theta0 + (theta1 * mileage)
 
