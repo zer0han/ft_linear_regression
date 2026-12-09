@@ -16,7 +16,8 @@ try:
 except:
 	print("Invalid car price")
 
-
+#theta0 is the base price of a car when km = 0
+#theta1 is the change in the price for every +1 km it becomes -ive because every +1km = lower price
 theta0 = 0.0
 theta1 = 0.0
 
