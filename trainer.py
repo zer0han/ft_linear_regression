@@ -1,7 +1,7 @@
-import numpy as np
+# import numpy as np
 import matplotlib.pyplot as plt
 import csv
-import sys
+# import sys
 
 km = []
 prices = []
