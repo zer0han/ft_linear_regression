@@ -1,7 +1,7 @@
 # import numpy as np
 import matplotlib.pyplot as plt
 import csv
-import os
+# import os
 import sys
 
 km = []
@@ -14,6 +14,8 @@ try:
 		if header != ["km" ,"price"]:
 			raise ValueError()
 		for row in reader:
+			if (len(row) != 2):
+				raise ValueError("Invalid row")
 			km.append(float(row[0]))
 			prices.append(float(row[1]))
 			#print(row[0], row[1])
