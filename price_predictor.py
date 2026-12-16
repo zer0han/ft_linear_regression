@@ -8,15 +8,14 @@ try:
 	while True:
 		try:
 			mileage = float(input("Enter your mileage: "))
-			if (math.isfinite(mileage) or mileage >= 0):
+			if (math.isfinite(mileage) and mileage >= 0):
 				break
 			print("Only positive numbers")
 		except ValueError:
 			print("Invalid arguement, only numbers accepted")
 			sys.exit(0)
-except:
-	print("Invalid car price")
-	sys.exit(0)
+except (EOFError, KeyboardInterrupt):
+	sys.exit(1)
 
 #theta0 is the base price of a car when km = 0
 #theta1 is the change in the price for every +1 km it becomes -ive because every +1km = lower price
