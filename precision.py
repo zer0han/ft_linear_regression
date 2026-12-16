@@ -2,6 +2,7 @@ import csv
 import math
 # import os
 import sys
+import matplotlib.pyplot as plt
 
 
 def load_data():
@@ -67,9 +68,11 @@ def prediction_generation():
 	abs_error = []
 	sq_error = []
 	total_sq = []
+	predictions = []
 
 	for i in range(m):
 		predicted = theta0 + (theta1 * km[i])
+		predictions.append(predicted)
 		error = prices[i] - predicted
 		abs_error.append(abs(error))
 		sq_error.append(error ** 2)
@@ -83,5 +86,15 @@ def prediction_generation():
 	print(f"Mean Absolute Error: {mae:.2f}")
 	print(f"Root Mean Squared Error: {rmse:.2f}")
 	print(f"Coefficient of Determination: {r2:.4f} ({r2 * 100:.2f}%)")
+	return predictions
 
-prediction_generation()
+predictions = prediction_generation()
+
+plt.scatter(km, prices, label="Car data")
+plt.plot(km, predictions, color="red", label="Regression line")
+plt.vlines(km, prices, predictions, colors="black", linestyles="dashed", label="Errors")
+plt.xlabel("km")
+plt.ylabel("prices")
+plt.title("Car Prices based on KM driven")
+plt.legend()
+plt.show()
