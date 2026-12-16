@@ -48,6 +48,8 @@ def load_thetas():
 				theta1 = float(r[1])
 				if not math.isfinite(theta0) or not math.isfinite(theta1):
 					raise ValueError()
+			if (theta0 == None or theta1 == None):
+				raise ValueError()
 	except FileNotFoundError:
 		print("error: thetas file not found")
 		sys.exit(1)
@@ -58,3 +60,28 @@ def load_thetas():
 
 theta0, theta1 = load_thetas()
 
+def prediction_generation():
+	m = len(km)
+	mean_price = sum(prices) / m
+
+	abs_error = []
+	sq_error = []
+	total_sq = []
+
+	for i in range(m):
+		predicted = theta0 + (theta1 * km[i])
+		error = prices[i] - predicted
+		abs_error.append(abs(error))
+		sq_error.append(error ** 2)
+		total_sq.append((prices[i] - mean_price) ** 2)
+	mae = sum(abs_error) / m
+	mse = sum(sq_error) / m
+	rmse = math.sqrt(mse)
+
+	ss_total = sum(total_sq)
+	r2 = 1 - (sum(sq_error) / ss_total) if ss_total != 0 else 0.0
+	print(f"Mean Absolute Error: {mae:.2f}")
+	print(f"Root Mean Squared Error: {rmse:.2f}")
+	print(f"Coefficient of Determination: {r2:.4f} ({r2 * 100:.2f}%)")
+
+prediction_generation()
