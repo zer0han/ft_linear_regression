@@ -13,7 +13,7 @@ try:
 			print("Only positive numbers")
 		except ValueError:
 			print("Invalid arguement, only numbers accepted")
-			sys.exit(0)
+			sys.exit(1)
 except (EOFError, KeyboardInterrupt):
 	sys.exit(1)
 
