@@ -1,6 +1,7 @@
 # import numpy as np
 import matplotlib.pyplot as plt
 import csv
+import math
 # import os
 import sys
 
@@ -16,6 +17,10 @@ try:
 		for row in reader:
 			if (len(row) != 2):
 				raise ValueError("Invalid row")
+			k = float(row[0])
+			p = float(row[1])
+			if not math.isfinite(k) or not math.isfinite(p):
+				raise ValueError()
 			km.append(float(row[0]))
 			prices.append(float(row[1]))
 			#print(row[0], row[1])
