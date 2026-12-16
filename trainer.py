@@ -37,6 +37,9 @@ def normalize(values):
 	norm_values = []
 	min_val = min(values)
 	max_val = max(values)
+	if (max_val == min_val):
+		print ("maximum and minimum values cannot be equal")
+		sys.exit(1)
 	for val in values:
 		norm_values.append((val - min_val)/(max_val - min_val))
 	return (norm_values, min_val, max_val)
