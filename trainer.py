@@ -1,8 +1,6 @@
-# import numpy as np
 import matplotlib.pyplot as plt
 import csv
 import math
-# import os
 import sys
 
 km = []
@@ -21,12 +19,12 @@ try:
 			p = float(row[1])
 			if not math.isfinite(k) or not math.isfinite(p):
 				raise ValueError()
-			km.append(float(row[0]))
-			prices.append(float(row[1]))
+			km.append(k)
+			prices.append(p)
 			#print(row[0], row[1])
 		if not km or not prices:
 			raise ValueError("no values found")
-except FileNotFoundError:
+except OSError:
 	print("error: file not found")
 	sys.exit(1)
 except ValueError:
@@ -81,10 +79,14 @@ theta0, theta1 = train(norm_km, prices)
 # print(theta0, theta1)
 
 #writing the real values of theta0 and 1 for price predictor to read and give the result
-with open("thetas.csv", "w") as file1:
-	file1.write(str(theta0))
-	file1.write(",")
-	file1.write(str(theta1))
+try:
+	with open("thetas.csv", "w") as file1:
+		file1.write(str(theta0))
+		file1.write(",")
+		file1.write(str(theta1))
+except OSError:
+	print("Error: Thetas file error")
+	sys.exit(1)
 
 #making the graph
 x_endpoints = [min_km, max_km]
