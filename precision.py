@@ -4,7 +4,7 @@ import math
 import sys
 import matplotlib.pyplot as plt
 
-
+#reading data.csv same as in trainer same checks used as i used in trianer
 def load_data():
 	km = []
 	prices = []
@@ -36,6 +36,8 @@ def load_data():
 
 km, prices = load_data()
 
+#similar to load_data, getting theta0 and 1 from thetas.csv
+#will reject empty files, extra rows, extra columns, or invalid values only accepts two thetas values and everything else rejected
 def load_thetas():
 	try:
 		with open("thetas.csv", "r") as theta_file:
@@ -59,6 +61,14 @@ def load_thetas():
 
 theta0, theta1 = load_thetas()
 
+#so we run the trained model on every car in data.csv and compare predictions to real prices
+#we calculate mae and rmse on the error (difference between actual and predicted prices)
+#mae: mean absolute error avg distance between predicted price and real price
+#rmse: root mean squared error like mae but squares errors first so big outliers get more punishment, because one big mistake or outlier is much worse than a few small ones.
+#rmse captures the risk of the big outliers by squaring every error before averaging them and then in the end we square root the number back into normal price units
+#in mae every car gets the same power so no weird outlier doesn't hijack the score, we do both rmse and mae to find that there are some cars in the data that are far away from the line and pulling the squared error up
+#r2: coefficient of determination, to see how much better the line is than just guessing the avg price every time (0% is useless, 100% is perfect)
+#with ss_total we guess the avg price of all cars and it is wrong by a lot and then with sum(sq_error) we use the trained line which has much less error rate, r2 just sees how much error we eliminate with the trainer line compared to just guessing it
 def prediction_generation():
 	m = len(km)
 	mean_price = sum(prices) / m
@@ -88,6 +98,7 @@ def prediction_generation():
 
 predictions = prediction_generation()
 
+#now just plotting similar to trainer plotting
 x_endpoints = [min(km), max(km)]
 y_endpoints = [theta0 + (theta1 * min(km)), theta0 + (theta1 * max(km))]
 plt.scatter(km, prices, label="Car data")
