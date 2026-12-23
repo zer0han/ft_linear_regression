@@ -21,12 +21,12 @@ def load_data():
 				p = float(row[1])
 				if not math.isfinite(k) or not math.isfinite(p):
 					raise ValueError()
-				km.append(float(row[0]))
-				prices.append(float(row[1]))
+				km.append(k)
+				prices.append(p)
 				#print(row[0], row[1])
 			if not km or not prices:
 				raise ValueError("no values found")
-	except FileNotFoundError:
+	except OSError:
 		print("error: file not found")
 		sys.exit(1)
 	except ValueError:
@@ -40,18 +40,16 @@ def load_thetas():
 	try:
 		with open("thetas.csv", "r") as theta_file:
 			reader_theta = csv.reader(theta_file, delimiter=",")
-			theta0 = None
-			theta1 = None 
-			for r in reader_theta:
-				if (len(r) != 2):
-					raise ValueError("Invalid thetas data")
-				theta0 = float(r[0])
-				theta1 = float(r[1])
-				if not math.isfinite(theta0) or not math.isfinite(theta1):
-					raise ValueError()
-			if (theta0 == None or theta1 == None):
+			row = next(reader_theta, None)
+			if row is None or len(row) != 2:
+				raise ValueError("Invalid thetas data")
+			if next(reader_theta, None) is not None:
+				raise ValueError("Too many rows in thetas.csv")
+			theta0 = float(row[0])
+			theta1 = float(row[1])
+			if not math.isfinite(theta0) or not math.isfinite(theta1):
 				raise ValueError()
-	except FileNotFoundError:
+	except OSError:
 		print("error: thetas file not found")
 		sys.exit(1)
 	except ValueError:
@@ -90,8 +88,10 @@ def prediction_generation():
 
 predictions = prediction_generation()
 
+x_endpoints = [min(km), max(km)]
+y_endpoints = [theta0 + (theta1 * min(km)), theta0 + (theta1 * max(km))]
 plt.scatter(km, prices, label="Car data")
-plt.plot(km, predictions, color="red", label="Regression line")
+plt.plot(x_endpoints, y_endpoints, color="red", label="Regression line")
 plt.vlines(km, prices, predictions, colors="black", linestyles="dashed", label="Errors")
 plt.xlabel("km")
 plt.ylabel("prices")
